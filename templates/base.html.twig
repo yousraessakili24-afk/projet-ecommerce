@@ -14,12 +14,18 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ path('app_product') }}">Products</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ path('app_category') }}">Categories</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ path('app_cart') }}">Cart</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_security') }}">Login</a></li>
+                    {% if app.user %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_profile') }}">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link text-danger" href="{{ path('app_logout') }}">Logout</a></li>
+                        <li class="nav-item"><span class="badge bg-success ms-2 p-2">Bienvenue, {{ app.user.email }}</span></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_security') }}">Login</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
